@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(34,211,238,0.08), transparent 50%),
+    radial-gradient(900px 500px at -10% 30%, rgba(167,139,250,0.06), transparent 60%),
+    #05070b;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border border-line bg-bg-700/60 backdrop-blur-sm;
+  }
+  .panel-strong {
+    @apply rounded-xl border border-line-strong bg-bg-600/60;
+  }
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-xs font-mono uppercase tracking-wider;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 rounded-md border border-line-strong bg-bg-600/70 px-3 py-1.5 text-sm text-ink-100 transition hover:border-accent-cyan hover:text-white;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md border border-accent-cyan/40 bg-accent-cyan/10 px-3 py-1.5 text-sm text-accent-cyan transition hover:bg-accent-cyan/20;
+  }
+  .btn-danger {
+    @apply inline-flex items-center gap-2 rounded-md border border-red-500/40 bg-red-500/10 px-3 py-1.5 text-sm text-red-400 transition hover:bg-red-500/20;
+  }
+  .input {
+    @apply w-full rounded-md border border-line bg-bg-800/80 px-3 py-2 text-sm text-ink-100 outline-none transition placeholder:text-ink-400 focus:border-accent-cyan focus:ring-1 focus:ring-accent-cyan/40;
+  }
+  .label {
+    @apply mb-1 block text-xs font-mono uppercase tracking-wider text-ink-300;
+  }
+  .corner-bracket::before,
+  .corner-bracket::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: rgba(34,211,238,0.5);
+    border-style: solid;
+  }
+  .corner-bracket::before {
+    top: -1px; left: -1px;
+    border-width: 1px 0 0 1px;
+  }
+  .corner-bracket::after {
+    bottom: -1px; right: -1px;
+    border-width: 0 1px 1px 0;
+  }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
